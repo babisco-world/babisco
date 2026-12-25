@@ -1,0 +1,160 @@
+{
+  "company": {
+    "name": "Babisco World",
+    "tagline": "Moments made magnificent",
+    "phone": "+2348052148575",
+    "email": "",
+    "address": "No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria",
+    "instagram": "https://www.instagram.com/babiscoworld/",
+    "facebook": "https://www.facebook.com/Babiscoworld"
+  },
+  "team": [
+    {
+      "name": "DJ SAB",
+      "role": "DJ & Entertainment",
+      "image": "images/SAB.jpg"
+    },
+    {
+      "name": "DJ WEZEE",
+      "role": "DJ & Entertainment",
+      "image": "images/WEZEE.jpg"
+    },
+    {
+      "name": "ADEOLA",
+      "role": "Director, Babisco Catering",
+      "image": "images/cathering.jpg"
+    },
+    {
+      "name": "Babisco World",
+      "role": "Our creative team",
+      "image": "images/logo.jpg"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Celebration moments 01",
+      "type": "image",
+      "src": "apicture.jpg"
+    },
+    {
+      "title": "Celebration moments 02",
+      "type": "image",
+      "src": "bpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 03",
+      "type": "image",
+      "src": "cpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 04",
+      "type": "image",
+      "src": "dpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 05",
+      "type": "image",
+      "src": "epicture.jpg"
+    },
+    {
+      "title": "Celebration moments 06",
+      "type": "image",
+      "src": "fpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 07",
+      "type": "image",
+      "src": "gpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 08",
+      "type": "image",
+      "src": "hpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 09",
+      "type": "image",
+      "src": "ipicture.jpg"
+    },
+    {
+      "title": "Celebration moments 10",
+      "type": "image",
+      "src": "jpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 11",
+      "type": "image",
+      "src": "kpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 12",
+      "type": "image",
+      "src": "lpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 13",
+      "type": "image",
+      "src": "mpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 14",
+      "type": "image",
+      "src": "npicture.JPG"
+    },
+    {
+      "title": "Celebration moments 15",
+      "type": "image",
+      "src": "opicture.jpg"
+    },
+    {
+      "title": "Celebration moments 16",
+      "type": "image",
+      "src": "ppicture.jpg"
+    },
+    {
+      "title": "Celebration moments 17",
+      "type": "image",
+      "src": "qpictre.jpg"
+    },
+    {
+      "title": "Celebration moments 18",
+      "type": "image",
+      "src": "rpicture.jpg"
+    },
+    {
+      "title": "Celebration moments 19",
+      "type": "image",
+      "src": "spicture.jpg"
+    },
+    {
+      "title": "Event highlights 01",
+      "type": "video",
+      "src": "eecd99bb-74ab-4189-ad3d-4786608919c5.mp4"
+    },
+    {
+      "title": "Event highlights 02",
+      "type": "video",
+      "src": "c176aa2e-7a92-4d61-9e6a-c24bb6517a19.mp4"
+    },
+    {
+      "title": "Event highlights 03",
+      "type": "video",
+      "src": "Party.MP4"
+    },
+    {
+      "title": "Event highlights 04",
+      "type": "video",
+      "src": "avideo.mp4"
+    },
+    {
+      "title": "Event highlights 05",
+      "type": "video",
+      "src": "bvideo.mp4"
+    },
+    {
+      "title": "Event highlights 06",
+      "type": "video",
+      "src": "cvideo.mp4"
+    }
+  ]
+}
