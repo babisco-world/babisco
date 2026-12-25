@@ -68,5 +68,8 @@
 
 .form-success.hidden{display:none}.form-success h3{font:500 27px/1.2 var(--serif);margin:12px 0}.form-success p{line-height:1.8;color:var(--muted)}
 
+/* Footer contact and social profiles */
+.footer-contact,.footer-social{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.footer-contact a,.footer-contact span,.footer-social a{font-size:9px;color:#d4cfdd}.footer-social a{border-bottom:1px solid #8d859b;padding-bottom:3px}.footer-social a:hover,.footer-contact a:hover{color:#fff}.site-footer{flex-wrap:wrap}
+@media(max-width:700px){.footer-contact,.footer-social{width:100%;gap:12px}}
 /* Floating WhatsApp contact */
 .whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:1000;display:inline-flex;align-items:center;gap:10px;padding:13px 19px;border-radius:999px;background:#20b86a;color:#fff;text-decoration:none;font:700 12px/1 var(--sans);letter-spacing:.02em;box-shadow:0 8px 28px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.25)}.whatsapp-icon{display:grid;place-items:center;width:23px;height:23px;border:2px solid currentColor;border-radius:50%;font-size:15px}.whatsapp-float span:last-child{white-space:nowrap}@media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px}.whatsapp-float span:last-child{font-size:11px}}
