@@ -1,0 +1,34 @@
+{
+  "company": {
+    "name": "Babisco World",
+    "tagline": "Moments made magnificent",
+    "phone": "+2348052148575",
+    "email": "",
+    "address": "Liberty Stadium Road, Ibadan, Oyo State, Nigeria",
+    "instagram": "https://www.instagram.com/babiscoworld/",
+    "facebook": "https://www.facebook.com/Babiscoworld"
+  },
+  "team": [
+    {
+      "name": "DJ SAB",
+      "role": "DJ & Entertainment",
+      "image": "images/SAB.jpg"
+    },
+    {
+      "name": "DJ WEZEE",
+      "role": "DJ & Entertainment",
+      "image": "images/WEZEE.jpg"
+    },
+    {
+      "name": "ADEOLA",
+      "role": "Director, Babisco Catering",
+      "image": "images/cathering.jpg"
+    },
+    {
+      "name": "Babisco World",
+      "role": "Our creative team",
+      "image": "images/logo.jpg"
+    }
+  ],
+  "projects": []
+}
