@@ -10,6 +10,9 @@ A responsive, colourful event-planning website with a GitHub-backed content stud
 ## Publishing the website
 This is a static website and can be hosted with GitHub Pages. In the repository settings, enable Pages and select the production branch and root folder.
 
+## Existing domain — keep it unchanged
+This redesign does not require a new domain, registrar, DNS record, or hosting provider. Keep the website's current public domain and its existing DNS records exactly as they are. If the repository is already connected to a custom domain in GitHub Pages or another host, retain that existing domain/host configuration when deploying the updated `main` branch. Do not replace it with a new `github.io` address. No domain or DNS settings are changed by this project.
+
 ## Admin studio setup
 1. Open `/admin/` on the deployed website.
 2. Create a GitHub fine-grained personal access token limited to this repository.
