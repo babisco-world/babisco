@@ -4,7 +4,6 @@ const defaults={
  company:{name:'Babisco World',tagline:'Moments made magnificent',phone:'+2348052148575',email:'',address:'No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria',instagram:'https://www.instagram.com/babiscoworld/',facebook:'https://www.facebook.com/Babiscoworld',whatsapp:'+2348052148575'},
  team:[{name:'DJ SAB',role:'DJ & Entertainment',image:'images/SAB.jpg'},{name:'DJ WEZEE',role:'DJ & Entertainment',image:'images/WEZEE.jpg'},{name:'ADEOLA',role:'Director, Babisco Catering',image:'images/cathering.jpg'},{name:'Babisco World',role:'Our creative team',image:'images/logo.jpg'}]
 };
-window.babiscoSupabase=window.supabase?.createClient?.('https://usclpivydhozqonwykpi.supabase.co','sb_publishable_dKlGm8UZ57dPXKorLFqiKw_AIE7Y9zV');
 const year=$('#year');if(year)year.textContent=new Date().getFullYear();
 const toggle=$('.menu-toggle'),nav=$('.main-nav');
 toggle?.addEventListener('click',()=>{
@@ -39,7 +38,7 @@ function renderContent(data){
  const instagram=$('#instagram-link');if(instagram)instagram.href=c.instagram||defaults.company.instagram;
  const facebook=$('#facebook-link');if(facebook)facebook.href=c.facebook||defaults.company.facebook;
  document.querySelectorAll('.brand-name').forEach(el=>{const parts=String(c.name||defaults.company.name).trim().split(/\s+/);const last=parts.length>1?parts.pop():'WORLD';el.innerHTML=esc(parts.join(' ')||c.name)+' <small>'+esc(last)+'</small>';});
- const footerLine=$('.site-footer>p');if(footerLine)footerLine.textContent=c.tagline||\"Making life's celebrations magnificent.\";
+ const footerLine=$('.site-footer>p');if(footerLine)footerLine.textContent=c.tagline||"Making life's celebrations magnificent.";
  const grid=$('#team-grid');
  if(grid){const team=Array.isArray(data.team)&&data.team.length?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(person.image||'images/logo.jpg')+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
  renderProjects(data.projects);
