@@ -39,7 +39,32 @@ document.querySelectorAll('.side-link').forEach(b=>b.addEventListener('click',()
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.add('hidden')));$('add-project').addEventListener('click',()=>editProject(-1));$('add-member').addEventListener('click',()=>editMember(-1));
 function editProject(i){$('project-editor').classList.remove('hidden');$('project-editor-title').textContent=i<0?'Add a project':'Edit project';$('project-index').value=i;$('project-title').value=i<0?'':data.projects[i].title;$('project-type').value=i<0?'image':data.projects[i].type;$('project-src').value=i<0?'':data.projects[i].src;$('project-file').value='';$('project-editor').scrollIntoView({behavior:'smooth',block:'center'});}
 function editMember(i){$('team-editor').classList.remove('hidden');$('team-editor-title').textContent=i<0?'Add a team member':'Edit team member';$('team-index').value=i;$('member-name').value=i<0?'':data.team[i].name;$('member-role').value=i<0?'':data.team[i].role;$('member-src').value=i<0?'':data.team[i].image;$('member-file').value='';$('team-editor').scrollIntoView({behavior:'smooth',block:'center'});}
-async function upload(file){if(!file)return '';if(file.size>8*1024*1024)throw new Error('Please keep uploads under 8 MB.');const base=file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,'-'),path='uploads/'+Date.now()+'-'+base;const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file)});await callPublisher(path,b64,'Add media: '+base);return path;}
+function publicMediaUrl(path){return SUPABASE_URL+'/storage/v1/object/public/babisco-media/'+path.split('/').map(encodeURIComponent).join('/');}
+async function upload(file){
+ if(!file)return '';
+ if(file.size>50*1024*1024)throw new Error('This Supabase Free project allows files up to 50 MB each. Upgrade the Supabase plan for larger files.');
+ if(!window.tus||!window.tus.Upload)throw new Error('The resumable upload library did not load. Refresh the admin page and try again.');
+ const {data:d}=await supabase.auth.getSession();
+ if(!d.session||d.session.user.id!==ADMIN_ID)throw new Error('Your admin session expired. Sign in again.');
+ const base=file.name.toLowerCase().replace(/[^a-z0-9.-]+/g,'-');
+ const path='media/'+Date.now()+'-'+base;
+ message('Preparing secure upload…');
+ return await new Promise((resolve,reject)=>{
+  const task=new window.tus.Upload(file,{
+   endpoint:'https://usclpivydhozqonwykpi.storage.supabase.co/storage/v1/upload/resumable',
+   retryDelays:[0,3000,5000,10000,20000],
+   headers:{authorization:'Bearer '+d.session.access_token,apikey:SUPABASE_KEY,'x-upsert':'true'},
+   uploadDataDuringCreation:true,
+   removeFingerprintOnSuccess:true,
+   chunkSize:6*1024*1024,
+   metadata:{bucketName:'babisco-media',objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
+   onError:error=>reject(error),
+   onProgress:(sent,total)=>message('Uploading '+base+' · '+Math.round(sent/total*100)+'%'),
+   onSuccess:()=>resolve(publicMediaUrl(path))
+  });
+  task.findPreviousUploads().then(previous=>{if(previous.length)task.resumeFromPreviousUpload(previous[0]);task.start();}).catch(reject);
+ });
+}
 $('project-save').addEventListener('click',async()=>{try{const i=Number($('project-index').value),title=$('project-title').value.trim(),type=$('project-type').value;if(!title)throw new Error('Add a project title.');let src=$('project-src').value.trim();const file=$('project-file').files[0];if(file){message('Uploading project media…');src=await upload(file)}if(!src)throw new Error('Choose a media file or enter an existing repository path.');const item={title,type,src};if(i<0)data.projects.push(item);else data.projects[i]=item;renderItems('projects');$('count-projects').textContent=data.projects.length;$('project-editor').classList.add('hidden');await publish();}catch(e){message(e.message,true)}});
 $('member-save').addEventListener('click',async()=>{try{const i=Number($('team-index').value),name=$('member-name').value.trim(),role=$('member-role').value.trim();if(!name)throw new Error('Add a team member name.');let image=$('member-src').value.trim();const file=$('member-file').files[0];if(file){message('Uploading profile photo…');image=await upload(file)}if(!image&&i>=0)image=data.team[i].image;if(!image)image='images/logo.jpg';const item={name,role,image};if(i<0)data.team.push(item);else data.team[i]=item;renderItems('team');$('count-team').textContent=data.team.length;$('team-editor').classList.add('hidden');await publish();}catch(e){message(e.message,true)}});
 document.addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){edit.dataset.edit==='team'?editMember(Number(edit.dataset.index)):editProject(Number(edit.dataset.index));}if(del){const type=del.dataset.delete,i=Number(del.dataset.index);if(confirm('Delete '+(type==='team'?'this team member':'this portfolio item')+'?')){data[type].splice(i,1);renderItems(type);$('count-'+(type==='team'?'team':'projects')).textContent=data[type].length;await publish();}}});
