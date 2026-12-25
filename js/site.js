@@ -56,10 +56,25 @@ function renderContent(data){
  renderProjects(data.projects);
 }
 let siteData={company:defaults.company,team:defaults.team,projects:null};
-fetch('https://raw.githubusercontent.com/babisco-world/babisco/main/content/site.json?v='+Date.now(),{cache:'no-store'})
- .then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json();})
- .then(data=>{siteData={...siteData,...data};renderContent(siteData);})
- .catch(()=>renderContent(siteData));
+let lastContent='';
+async function refreshPublishedContent(){
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/babisco-world/babisco/main/content/site.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Content unavailable');
+  const data=await response.json();
+  const fingerprint=JSON.stringify(data);
+  if(fingerprint!==lastContent){
+   lastContent=fingerprint;
+   siteData={...siteData,...data};
+   renderContent(siteData);
+  }
+ }catch(error){if(!lastContent)renderContent(siteData);}
+}
+refreshPublishedContent();
+window.addEventListener('pageshow',refreshPublishedContent);
+window.addEventListener('focus',refreshPublishedContent);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublishedContent();});
+window.setInterval(()=>{if(!document.hidden)refreshPublishedContent();},20000);
 function whatsappHref(value){
  const raw=String(value||defaults.company.whatsapp).trim();
  if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw))return raw;
