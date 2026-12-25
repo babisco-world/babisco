@@ -21,7 +21,10 @@ function mediaUrl(value){
  const raw=String(value||'').trim();
  if(!raw)return '';
  if(/^(https?:|data:|blob:)/i.test(raw))return raw;
- const clean=raw.replace(/\\/g,'/').replace(/^\\.\\//,'').replace(/^\\/+/, '').replace(/^babisco\\//i,'');
+ let clean=raw.split('\\\\').join('/');
+ while(clean.startsWith('./'))clean=clean.slice(2);
+ while(clean.startsWith('/'))clean=clean.slice(1);
+ if(clean.toLowerCase().startsWith('babisco/'))clean=clean.slice(8);
  return new URL(clean,document.baseURI).href;
 }
 function renderProjects(projects){
