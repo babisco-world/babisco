@@ -65,3 +65,5 @@
   .preview-tile,.preview-tall{height:190px}
   .team-card img{height:140px}
 }
+
+.form-success.hidden{display:none}.form-success h3{font:500 27px/1.2 var(--serif);margin:12px 0}.form-success p{line-height:1.8;color:var(--muted)}
