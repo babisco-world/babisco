@@ -1,9 +1,10 @@
 (()=>{
 const $=s=>document.querySelector(s);
 const defaults={
- company:{name:'Babisco World',tagline:'Moments made magnificent',phone:'+2348052148575',email:'',address:'No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria',instagram:'https://www.instagram.com/babiscoworld/',facebook:'https://www.facebook.com/Babiscoworld'},
+ company:{name:'Babisco World',tagline:'Moments made magnificent',phone:'+2348052148575',email:'',address:'No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria',instagram:'https://www.instagram.com/babiscoworld/',facebook:'https://www.facebook.com/Babiscoworld',whatsapp:'+2348052148575'},
  team:[{name:'DJ SAB',role:'DJ & Entertainment',image:'images/SAB.jpg'},{name:'DJ WEZEE',role:'DJ & Entertainment',image:'images/WEZEE.jpg'},{name:'ADEOLA',role:'Director, Babisco Catering',image:'images/cathering.jpg'},{name:'Babisco World',role:'Our creative team',image:'images/logo.jpg'}]
 };
+window.babiscoSupabase=window.supabase?.createClient?.('https://usclpivydhozqonwykpi.supabase.co','sb_publishable_dKlGm8UZ57dPXKorLFqiKw_AIE7Y9zV');
 const year=$('#year');if(year)year.textContent=new Date().getFullYear();
 const toggle=$('.menu-toggle'),nav=$('.main-nav');
 toggle?.addEventListener('click',()=>{
@@ -47,18 +48,25 @@ fetch('https://raw.githubusercontent.com/babisco-world/babisco/main/content/site
  .then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json();})
  .then(data=>{siteData={...siteData,...data};renderContent(siteData);})
  .catch(()=>renderContent(siteData));
-$('#enquiry-form')?.addEventListener('submit',e=>{
+$('#enquiry-form')?.addEventListener('submit',async e=>{
  e.preventDefault();
- const f=new FormData(e.currentTarget),form=Object.fromEntries(f.entries());
- const subject=encodeURIComponent('Event enquiry — '+form.event);
- const body=encodeURIComponent('Name: '+form.name+'\nEmail: '+form.email+'\nEvent: '+form.event+'\n\n'+form.message);
- const note=$('#form-note'),email=siteData.company?.email||'';
- if(email){location.href='mailto:'+email+'?subject='+subject+'&body='+body;if(note)note.textContent='Your email app is opening with your enquiry.';}
- else{
-  const phone=String(siteData.company?.phone||defaults.company.phone).replace(/[^+\d]/g,'');
-  if(note)note.textContent='Opening WhatsApp with your enquiry.';
-  const w=window.open('https://wa.me/'+phone.replace('+','')+'?text='+body,'_blank');
-  if(!w&&note)note.textContent='Please contact us on '+phone+' and include your event details.';
+ const formEl=e.currentTarget,form=Object.fromEntries(new FormData(formEl).entries());
+ const note=$('#form-note'),button=formEl.querySelector('button[type="submit"]');
+ if(form.website)return;
+ if(button){button.disabled=true;button.textContent='Sending enquiry…';}
+ if(note)note.textContent='Sending your enquiry securely…';
+ try{
+  const {error}=await window.babiscoSupabase.from('enquiries').insert([{name:String(form.name||'').trim(),email:String(form.email||'').trim(),event:String(form.event||'').trim(),message:String(form.message||'').trim()}]);
+  if(error)throw error;
+  const c=siteData.company||defaults.company,raw=String(c.whatsapp||c.phone||defaults.company.phone).trim();
+  const waUrl=/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw)?raw:'https://wa.me/'+raw.replace(/[^\d]/g,'');
+  const success=$('#form-success'),link=$('#success-whatsapp');
+  if(link)link.href=waUrl;
+  formEl.classList.add('hidden');if(success)success.classList.remove('hidden');
+ }catch(error){
+  if(note)note.textContent='We could not send your enquiry just now. Please try again or contact us on WhatsApp.';
+  if(button){button.disabled=false;button.textContent='Send your enquiry ↗';}
+  console.error('Enquiry submission failed:',error);
  }
 });
 })();
