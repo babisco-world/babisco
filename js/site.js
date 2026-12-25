@@ -17,11 +17,18 @@ nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
  toggle?.setAttribute('aria-label','Open navigation');
 }));
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function mediaUrl(value){
+ const raw=String(value||'').trim();
+ if(!raw)return '';
+ if(/^(https?:|data:|blob:)/i.test(raw))return raw;
+ const clean=raw.replace(/\\/g,'/').replace(/^\\.\\//,'').replace(/^\\/+/, '').replace(/^babisco\\//i,'');
+ return new URL(clean,document.baseURI).href;
+}
 function renderProjects(projects){
  const grid=$('.preview-grid');
  if(!grid||!Array.isArray(projects))return;if(!projects.length){grid.innerHTML='<div class=\"loading-card\">New celebrations coming soon.</div>';return;}
  grid.innerHTML=projects.slice(0,3).map((item,i)=>{
-  const src=esc(item.src||'images/logo.jpg'),title=esc(item.title||'Babisco celebration');
+  const src=esc(mediaUrl(item.src||'images/logo.jpg')),title=esc(item.title||'Babisco celebration');
   const media=item.type==='video'
    ? '<video muted autoplay loop playsinline preload="metadata" src="'+src+'"></video>'
    : '<img loading="lazy" src="'+src+'" alt="'+title+'">';
@@ -36,13 +43,13 @@ function renderContent(data){
  if(phone){phone.textContent=c.phone||defaults.company.phone;phone.href='tel:'+String(c.phone||defaults.company.phone).replace(/[^+\d]/g,'');}
  const email=$('#contact-email');if(email){email.textContent=c.email||'Email Babisco World';email.href=c.email?'mailto:'+c.email:'#';email.hidden=!c.email;}
  const address=$('#contact-address');if(address)address.textContent=c.address||defaults.company.address;
- const heroImage=$('#hero-image');if(heroImage){heroImage.src=c.heroImage||defaults.company.heroImage;heroImage.alt='Guests celebrating at a Babisco World event';}
+ const heroImage=$('#hero-image');if(heroImage){heroImage.src=mediaUrl(c.heroImage||defaults.company.heroImage);heroImage.alt='Guests celebrating at a Babisco World event';}
  const instagram=$('#instagram-link');if(instagram){instagram.href=c.instagram||defaults.company.instagram;instagram.hidden=!c.instagram;}
  const facebook=$('#facebook-link');if(facebook){facebook.href=c.facebook||defaults.company.facebook;facebook.hidden=!c.facebook;}
  document.querySelectorAll('.brand-name').forEach(el=>{const parts=String(c.name||defaults.company.name).trim().split(/\s+/);const last=parts.length>1?parts.pop():'WORLD';el.innerHTML=esc(parts.join(' ')||c.name)+' <small>'+esc(last)+'</small>';});
  const footerLine=$('#footer-tagline');if(footerLine)footerLine.textContent=c.tagline||"Making life's celebrations magnificent.";
  const grid=$('#team-grid');
- if(grid){const team=Array.isArray(data.team)&&data.team.length?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(person.image||'images/logo.jpg')+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
+ if(grid){const team=Array.isArray(data.team)&&data.team.length?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(mediaUrl(person.image||'images/logo.jpg'))+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
  renderProjects(data.projects);
 }
 let siteData={company:defaults.company,team:defaults.team,projects:null};
