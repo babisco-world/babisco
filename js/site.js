@@ -82,7 +82,7 @@ function whatsappHref(value){
 }
 function updateWhatsApp(value){
  const href=whatsappHref(value);
- ['whatsapp-float','nav-whatsapp','hero-whatsapp'].forEach(id=>{const link=document.getElementById(id);if(link)link.href=href;});
+ ['whatsapp-float','nav-whatsapp','hero-whatsapp','work-whatsapp'].forEach(id=>{const link=document.getElementById(id);if(link)link.href=href;});
  document.querySelectorAll('.whatsapp-cta').forEach(link=>{link.href=href;});
 }
 updateWhatsApp(defaults.company.whatsapp);
