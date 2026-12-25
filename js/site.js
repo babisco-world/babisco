@@ -21,7 +21,7 @@ function mediaUrl(value){
  const raw=String(value||'').trim();
  if(!raw)return '';
  if(/^(https?:|data:|blob:)/i.test(raw))return raw;
- let clean=raw.split('\\\\').join('/');
+ let clean=raw.split('\\').join('/');
  while(clean.startsWith('./'))clean=clean.slice(2);
  while(clean.startsWith('/'))clean=clean.slice(1);
  if(clean.toLowerCase().startsWith('babisco/'))clean=clean.slice(8);
