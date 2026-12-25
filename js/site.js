@@ -1,7 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s);
 const defaults={
- company:{name:'Babisco World',tagline:'Moments made magnificent',phone:'+2348052148575',email:'',address:'No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria',instagram:'https://www.instagram.com/babiscoworld/',facebook:'https://www.facebook.com/Babiscoworld',whatsapp:'+2348052148575'},
+ company:{name:'Babisco World',tagline:'Moments made magnificent',phone:'+2348052148575',email:'',address:'No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria',instagram:'https://www.instagram.com/babiscoworld/',facebook:'https://www.facebook.com/Babiscoworld',whatsapp:'+2348052148575',heroImage:'hpicture.jpg'},
  team:[{name:'DJ SAB',role:'DJ & Entertainment',image:'images/SAB.jpg'},{name:'DJ WEZEE',role:'DJ & Entertainment',image:'images/WEZEE.jpg'},{name:'ADEOLA',role:'Director, Babisco Catering',image:'images/cathering.jpg'},{name:'Babisco World',role:'Our creative team',image:'images/logo.jpg'}]
 };
 const year=$('#year');if(year)year.textContent=new Date().getFullYear();
@@ -34,11 +34,13 @@ function renderContent(data){
  document.title=(c.name||defaults.company.name)+' — '+(c.tagline||defaults.company.tagline);
  const phone=$('#contact-phone');
  if(phone){phone.textContent=c.phone||defaults.company.phone;phone.href='tel:'+String(c.phone||defaults.company.phone).replace(/[^+\d]/g,'');}
+ const email=$('#contact-email');if(email){email.textContent=c.email||'Email Babisco World';email.href=c.email?'mailto:'+c.email:'#';email.hidden=!c.email;}
  const address=$('#contact-address');if(address)address.textContent=c.address||defaults.company.address;
- const instagram=$('#instagram-link');if(instagram)instagram.href=c.instagram||defaults.company.instagram;
- const facebook=$('#facebook-link');if(facebook)facebook.href=c.facebook||defaults.company.facebook;
+ const heroImage=$('#hero-image');if(heroImage){heroImage.src=c.heroImage||defaults.company.heroImage;heroImage.alt='Guests celebrating at a Babisco World event';}
+ const instagram=$('#instagram-link');if(instagram){instagram.href=c.instagram||defaults.company.instagram;instagram.hidden=!c.instagram;}
+ const facebook=$('#facebook-link');if(facebook){facebook.href=c.facebook||defaults.company.facebook;facebook.hidden=!c.facebook;}
  document.querySelectorAll('.brand-name').forEach(el=>{const parts=String(c.name||defaults.company.name).trim().split(/\s+/);const last=parts.length>1?parts.pop():'WORLD';el.innerHTML=esc(parts.join(' ')||c.name)+' <small>'+esc(last)+'</small>';});
- const footerLine=$('.site-footer>p');if(footerLine)footerLine.textContent=c.tagline||"Making life's celebrations magnificent.";
+ const footerLine=$('#footer-tagline');if(footerLine)footerLine.textContent=c.tagline||"Making life's celebrations magnificent.";
  const grid=$('#team-grid');
  if(grid){const team=Array.isArray(data.team)&&data.team.length?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(person.image||'images/logo.jpg')+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
  renderProjects(data.projects);
@@ -56,6 +58,7 @@ function whatsappHref(value){
 function updateWhatsApp(value){
  const href=whatsappHref(value);
  ['whatsapp-float','nav-whatsapp','hero-whatsapp'].forEach(id=>{const link=document.getElementById(id);if(link)link.href=href;});
+ document.querySelectorAll('.whatsapp-cta').forEach(link=>{link.href=href;});
 }
 updateWhatsApp(defaults.company.whatsapp);
 })();
