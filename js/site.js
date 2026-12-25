@@ -39,7 +39,7 @@ function renderContent(data){
  document.querySelectorAll('.brand-name').forEach(el=>{const parts=String(c.name||defaults.company.name).trim().split(/\s+/);const last=parts.length>1?parts.pop():'WORLD';el.innerHTML=esc(parts.join(' ')||c.name)+' <small>'+esc(last)+'</small>';});
  const footerLine=$('.site-footer>p');if(footerLine)footerLine.textContent=c.tagline||\"Making life's celebrations magnificent.\";
  const grid=$('#team-grid');
- if(grid){const team=Array.isArray(data.team)?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(person.image||'images/logo.jpg')+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
+ if(grid){const team=Array.isArray(data.team)&&data.team.length?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(person.image||'images/logo.jpg')+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
  renderProjects(data.projects);
 }
 let siteData={company:defaults.company,team:defaults.team,projects:null};
