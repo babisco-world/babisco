@@ -19,7 +19,7 @@ nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderProjects(projects){
  const grid=$('.preview-grid');
- if(!grid||!Array.isArray(projects)||!projects.length)return;
+ if(!grid||!Array.isArray(projects))return;if(!projects.length){grid.innerHTML='<div class=\"loading-card\">New celebrations coming soon.</div>';return;}
  grid.innerHTML=projects.slice(0,3).map((item,i)=>{
   const src=esc(item.src||'images/logo.jpg'),title=esc(item.title||'Babisco celebration');
   const media=item.type==='video'
@@ -36,13 +36,13 @@ function renderContent(data){
  const address=$('#contact-address');if(address)address.textContent=c.address||defaults.company.address;
  const instagram=$('#instagram-link');if(instagram)instagram.href=c.instagram||defaults.company.instagram;
  const facebook=$('#facebook-link');if(facebook)facebook.href=c.facebook||defaults.company.facebook;
- const footerLine=$('.site-footer>p');if(footerLine)footerLine.textContent=c.tagline||"Making life's celebrations magnificent.";
+ document.querySelectorAll('.brand-name').forEach(el=>{const parts=String(c.name||defaults.company.name).trim().split(/\\s+/);const last=parts.length>1?parts.pop():'WORLD';el.innerHTML=esc(parts.join(' ')||c.name)+' <small>'+esc(last)+'</small>';});\n const footerLine=$('.site-footer>p');if(footerLine)footerLine.textContent=c.tagline||\"Making life's celebrations magnificent.\";
  const grid=$('#team-grid');
  if(grid){const team=Array.isArray(data.team)?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(person.image||'images/logo.jpg')+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
  renderProjects(data.projects);
 }
-let siteData={company:defaults.company,team:defaults.team,projects:[]};
-fetch('content/site.json?v='+Date.now(),{cache:'no-store'})
+let siteData={company:defaults.company,team:defaults.team,projects:null};
+fetch('https://raw.githubusercontent.com/babisco-world/babisco/main/content/site.json?v='+Date.now(),{cache:'no-store'})
  .then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json();})
  .then(data=>{siteData={...siteData,...data};renderContent(siteData);})
  .catch(()=>renderContent(siteData));
