@@ -31,6 +31,7 @@ function renderProjects(projects){
 }
 function renderContent(data){
  const c={...defaults.company,...(data.company||{})};
+ updateWhatsApp(c.whatsapp||c.phone);
  document.title=(c.name||defaults.company.name)+' — '+(c.tagline||defaults.company.tagline);
  const phone=$('#contact-phone');
  if(phone){phone.textContent=c.phone||defaults.company.phone;phone.href='tel:'+String(c.phone||defaults.company.phone).replace(/[^+\d]/g,'');}
@@ -48,25 +49,14 @@ fetch('https://raw.githubusercontent.com/babisco-world/babisco/main/content/site
  .then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json();})
  .then(data=>{siteData={...siteData,...data};renderContent(siteData);})
  .catch(()=>renderContent(siteData));
-$('#enquiry-form')?.addEventListener('submit',async e=>{
- e.preventDefault();
- const formEl=e.currentTarget,form=Object.fromEntries(new FormData(formEl).entries());
- const note=$('#form-note'),button=formEl.querySelector('button[type="submit"]');
- if(form.website)return;
- if(button){button.disabled=true;button.textContent='Sending enquiry…';}
- if(note)note.textContent='Sending your enquiry securely…';
- try{
-  const {error}=await window.babiscoSupabase.from('enquiries').insert([{name:String(form.name||'').trim(),email:String(form.email||'').trim(),event:String(form.event||'').trim(),message:String(form.message||'').trim()}]);
-  if(error)throw error;
-  const c=siteData.company||defaults.company,raw=String(c.whatsapp||c.phone||defaults.company.phone).trim();
-  const waUrl=/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw)?raw:'https://wa.me/'+raw.replace(/[^\d]/g,'');
-  const success=$('#form-success'),link=$('#success-whatsapp');
-  if(link)link.href=waUrl;
-  formEl.classList.add('hidden');if(success)success.classList.remove('hidden');
- }catch(error){
-  if(note)note.textContent='We could not send your enquiry just now. Please try again or contact us on WhatsApp.';
-  if(button){button.disabled=false;button.textContent='Send your enquiry ↗';}
-  console.error('Enquiry submission failed:',error);
- }
-});
+function whatsappHref(value){
+ const raw=String(value||defaults.company.whatsapp).trim();
+ if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw))return raw;
+ return 'https://wa.me/'+raw.replace(/[^\d]/g,'');
+}
+function updateWhatsApp(value){
+ const href=whatsappHref(value);
+ ['whatsapp-float','nav-whatsapp','hero-whatsapp'].forEach(id=>{const link=document.getElementById(id);if(link)link.href=href;});
+}
+updateWhatsApp(defaults.company.whatsapp);
 })();
