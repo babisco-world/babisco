@@ -59,9 +59,10 @@ let siteData={company:defaults.company,team:defaults.team,projects:null};
 let lastContent='';
 async function refreshPublishedContent(){
  try{
-  const response=await fetch('https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/site/site.json?v='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('Content unavailable');
-  const data=await response.json();
+  const response=await fetch('https://usclpivydhozqonwykpi.supabase.co/rest/v1/site_content?select=content,revision,updated_at&id=eq.main',{headers:{apikey:'sb_publishable_dKlGm8UZ57dPXKorLFqiKw_AIE7Y9zV'},cache:'no-store'});
+  if(!response.ok)throw new Error('Live content unavailable');
+  const rows=await response.json();if(!Array.isArray(rows)||!rows.length)throw new Error('Live content not initialized');
+  const data=rows[0].content;
   const fingerprint=JSON.stringify(data);
   if(fingerprint!==lastContent){
    lastContent=fingerprint;
@@ -71,10 +72,12 @@ async function refreshPublishedContent(){
  }catch(error){if(!lastContent)renderContent(siteData);}
 }
 refreshPublishedContent();
+let liveClient=null;
+try{if(window.supabase?.createClient){liveClient=window.supabase.createClient('https://usclpivydhozqonwykpi.supabase.co','sb_publishable_dKlGm8UZ57dPXKorLFqiKw_AIE7Y9zV');liveClient.channel('babisco-live-site').on('postgres_changes',{event:'*',schema:'public',table:'site_content',filter:'id=eq.main'},payload=>{const next=payload.new?.content;if(next){const fingerprint=JSON.stringify(next);if(fingerprint!==lastContent){lastContent=fingerprint;siteData={...siteData,...next};renderContent(siteData);}}}).subscribe();}}catch(error){console.warn('Live updates unavailable; polling remains active.',error);}
 window.addEventListener('pageshow',refreshPublishedContent);
 window.addEventListener('focus',refreshPublishedContent);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublishedContent();});
-window.setInterval(()=>{if(!document.hidden)refreshPublishedContent();},20000);
+window.setInterval(()=>{if(!document.hidden)refreshPublishedContent();},5000);
 function whatsappHref(value){
  const raw=String(value||defaults.company.whatsapp).trim();
  if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw))return raw;
