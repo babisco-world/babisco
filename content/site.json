@@ -13,7 +13,7 @@
   "team": [
     {
       "name": "DJ SAB",
-      "role": "DJ & Entertainment",
+      "role": "DJ",
       "image": "images/SAB.jpg"
     },
     {
@@ -154,4 +154,4 @@
       "src": "cvideo.mp4"
     }
   ]
-}
+}\n
