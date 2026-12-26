@@ -101,11 +101,12 @@ document.getElementById('viewer-next').addEventListener('click',()=>showViewer(a
 document.addEventListener('keydown',event=>{if(!viewer.classList.contains('open'))return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')showViewer(activeIndex-1);if(event.key==='ArrowRight')showViewer(activeIndex+1);});
 function applyProjects(projects){if(!Array.isArray(projects))return;items=projects.filter(item=>item&&item.src&&['image','video'].includes(item.type));render();}
 let lastContent='';
-async function refreshGalleryContent(){try{const response=await fetch('https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/site/site.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)return;const data=await response.json(),fingerprint=JSON.stringify(data.projects||[]);if(fingerprint!==lastContent&&Array.isArray(data.projects)){lastContent=fingerprint;applyProjects(data.projects);}}catch(error){}}
-render();refreshGalleryContent();window.addEventListener('pageshow',refreshGalleryContent);window.addEventListener('focus',refreshGalleryContent);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshGalleryContent();});window.setInterval(()=>{if(!document.hidden)refreshGalleryContent();},20000);
+async function refreshGalleryContent(){try{const response=await fetch('https://usclpivydhozqonwykpi.supabase.co/rest/v1/site_content?select=content,revision,updated_at&id=eq.main',{headers:{apikey:'sb_publishable_dKlGm8UZ57dPXKorLFqiKw_AIE7Y9zV'},cache:'no-store'});if(!response.ok)return;const rows=await response.json();if(!Array.isArray(rows)||!rows.length)return;const data=rows[0].content,fingerprint=JSON.stringify(data.projects||[]);if(fingerprint!==lastContent&&Array.isArray(data.projects)){lastContent=fingerprint;applyProjects(data.projects);}}catch(error){console.warn('Gallery refresh failed',error);}}
+render();refreshGalleryContent();window.addEventListener('babisco:content',event=>{if(event.detail?.projects){lastContent=JSON.stringify(event.detail.projects);applyProjects(event.detail.projects);}});window.addEventListener('pageshow',refreshGalleryContent);window.addEventListener('focus',refreshGalleryContent);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshGalleryContent();});window.setInterval(()=>{if(!document.hidden)refreshGalleryContent();},5000);
 document.getElementById('work-whatsapp').addEventListener('click',()=>{});
 })();
 </script>
-<script src="js/site.js?v=20261225-mediapaths2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script src="js/site.js?v=20261226-realtime1"></script>
 </body>
 </html>
