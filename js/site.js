@@ -46,7 +46,7 @@ function renderContent(data){
  if(phone){phone.textContent=c.phone||defaults.company.phone;phone.href='tel:'+String(c.phone||defaults.company.phone).replace(/[^+\d]/g,'');}
  const email=$('#contact-email');if(email){email.textContent=c.email||'Email Babisco World';email.href=c.email?'mailto:'+c.email:'#';email.hidden=!c.email;}
  const address=$('#contact-address');if(address)address.textContent=c.address||defaults.company.address;
- const heroImage=$('#hero-image');if(heroImage){heroImage.src=mediaUrl(c.heroImage||defaults.company.heroImage);heroImage.alt='Guests celebrating at a Babisco World event';}
+ const heroImage=$('#hero-image');if(heroImage){const nextHero=mediaUrl(c.heroImage||defaults.company.heroImage);heroImage.alt='Guests celebrating at a Babisco World event';if(nextHero&&heroImage.dataset.loadedSrc!==nextHero){if(heroImage.currentSrc===nextHero||heroImage.src===nextHero){heroImage.dataset.loadedSrc=nextHero;}else{const preload=new Image();preload.onload=()=>{heroImage.src=nextHero;heroImage.dataset.loadedSrc=nextHero;};preload.onerror=()=>{console.warn('The new hero image could not be loaded; keeping the current image.');};preload.src=nextHero;}}}
  const instagram=$('#instagram-link');if(instagram){instagram.href=c.instagram||defaults.company.instagram;instagram.hidden=!c.instagram;}
  const facebook=$('#facebook-link');if(facebook){facebook.href=c.facebook||defaults.company.facebook;facebook.hidden=!c.facebook;}
  document.querySelectorAll('.brand-name').forEach(el=>{const parts=String(c.name||defaults.company.name).trim().split(/\s+/);const last=parts.length>1?parts.pop():'WORLD';el.innerHTML=esc(parts.join(' ')||c.name)+' <small>'+esc(last)+'</small>';});
@@ -72,6 +72,7 @@ async function refreshPublishedContent(){
   }
  }catch(error){if(!lastContent)renderContent(siteData);}
 }
+const initialHero=$('#hero-image');if(initialHero?.complete&&initialHero.naturalWidth>0)initialHero.dataset.loadedSrc=initialHero.src;
 refreshPublishedContent();
 let liveClient=null;
 try{if(window.supabase?.createClient){liveClient=window.supabase.createClient('https://usclpivydhozqonwykpi.supabase.co','sb_publishable_dKlGm8UZ57dPXKorLFqiKw_AIE7Y9zV');liveClient.channel('babisco-live-site').on('postgres_changes',{event:'*',schema:'public',table:'site_content',filter:'id=eq.main'},payload=>{const next=payload.new?.content;if(next){const fingerprint=JSON.stringify(next);if(fingerprint!==lastContent){lastContent=fingerprint;siteData={...siteData,...next};renderContent(siteData);}}}).subscribe();}}catch(error){console.warn('Live updates unavailable; polling remains active.',error);}
