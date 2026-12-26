@@ -29,6 +29,13 @@
   ],
   "projects": [
     {
+      "title": "Unforgettable moment with DJ Sab",
+      "type": "video",
+      "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798294072094-img-2240.mov",
+      "createdAt": "2026-12-26T14:09:34.708Z",
+      "uploadedAt": "2026-12-26T14:09:34.708Z"
+    },
+    {
       "title": "Christmas celebration with Hypeman mighty",
       "type": "image",
       "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798293841212-img-2226.jpeg",
