@@ -78,7 +78,7 @@ try{if(window.supabase?.createClient){liveClient=window.supabase.createClient('h
 window.addEventListener('pageshow',refreshPublishedContent);
 window.addEventListener('focus',refreshPublishedContent);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublishedContent();});
-window.setInterval(()=>{if(!document.hidden)refreshPublishedContent();},5000);
+window.setInterval(()=>{if(!document.hidden)refreshPublishedContent();},2000);
 function whatsappHref(value){
  const raw=String(value||defaults.company.whatsapp).trim();
  if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw))return raw;
