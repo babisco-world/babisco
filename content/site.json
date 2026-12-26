@@ -29,6 +29,13 @@
   ],
   "projects": [
     {
+      "title": "Christmas celebration with Hypeman mighty",
+      "type": "image",
+      "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798293841212-img-2226.jpeg",
+      "createdAt": "2026-12-26T14:04:10.069Z",
+      "uploadedAt": "2026-12-26T14:04:10.069Z"
+    },
+    {
       "src": "apicture.jpg",
       "type": "image",
       "title": "Celebration moments 01"
