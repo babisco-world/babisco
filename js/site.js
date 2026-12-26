@@ -54,6 +54,7 @@ function renderContent(data){
  const grid=$('#team-grid');
  if(grid){const team=Array.isArray(data.team)&&data.team.length?data.team:defaults.team;grid.innerHTML=team.map(person=>'<article class="team-card"><img loading="lazy" src="'+esc(mediaUrl(person.image||'images/logo.jpg'))+'" alt="'+esc(person.name)+'"><h3>'+esc(person.name)+'</h3><p>'+esc(person.role||'Babisco World')+'</p></article>').join('');}
  renderProjects(data.projects);
+ window.dispatchEvent(new CustomEvent('babisco:content',{detail:data}));
 }
 let siteData={company:defaults.company,team:defaults.team,projects:null};
 let lastContent='';
