@@ -59,7 +59,7 @@ let siteData={company:defaults.company,team:defaults.team,projects:null};
 let lastContent='';
 async function refreshPublishedContent(){
  try{
-  const response=await fetch('https://raw.githubusercontent.com/babisco-world/babisco/main/content/site.json?v='+Date.now(),{cache:'no-store'});
+  const response=await fetch('https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/site/site.json?v='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('Content unavailable');
   const data=await response.json();
   const fingerprint=JSON.stringify(data);
