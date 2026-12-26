@@ -29,132 +29,132 @@
   ],
   "projects": [
     {
-      "title": "Celebration moments 01",
+      "src": "apicture.jpg",
       "type": "image",
-      "src": "apicture.jpg"
+      "title": "Celebration moments 01"
     },
     {
-      "title": "Celebration moments 02",
+      "src": "bpicture.jpg",
       "type": "image",
-      "src": "bpicture.jpg"
+      "title": "Celebration moments 02"
     },
     {
-      "title": "Celebration moments 03",
+      "src": "cpicture.jpg",
       "type": "image",
-      "src": "cpicture.jpg"
+      "title": "Celebration moments 03"
     },
     {
-      "title": "Celebration moments 04",
+      "src": "dpicture.jpg",
       "type": "image",
-      "src": "dpicture.jpg"
+      "title": "Celebration moments 04"
     },
     {
-      "title": "Celebration moments 05",
+      "src": "epicture.jpg",
       "type": "image",
-      "src": "epicture.jpg"
+      "title": "Celebration moments 05"
     },
     {
-      "title": "Celebration moments 06",
+      "src": "fpicture.jpg",
       "type": "image",
-      "src": "fpicture.jpg"
+      "title": "Celebration moments 06"
     },
     {
-      "title": "Celebration moments 07",
+      "src": "gpicture.jpg",
       "type": "image",
-      "src": "gpicture.jpg"
+      "title": "Celebration moments 07"
     },
     {
-      "title": "Celebration moments 08",
+      "src": "hpicture.jpg",
       "type": "image",
-      "src": "hpicture.jpg"
+      "title": "Celebration moments 08"
     },
     {
-      "title": "Celebration moments 09",
+      "src": "ipicture.jpg",
       "type": "image",
-      "src": "ipicture.jpg"
+      "title": "Celebration moments 09"
     },
     {
-      "title": "Celebration moments 10",
+      "src": "jpicture.jpg",
       "type": "image",
-      "src": "jpicture.jpg"
+      "title": "Celebration moments 10"
     },
     {
-      "title": "Celebration moments 11",
+      "src": "kpicture.jpg",
       "type": "image",
-      "src": "kpicture.jpg"
+      "title": "Celebration moments 11"
     },
     {
-      "title": "Celebration moments 12",
+      "src": "lpicture.jpg",
       "type": "image",
-      "src": "lpicture.jpg"
+      "title": "Celebration moments 12"
     },
     {
-      "title": "Celebration moments 13",
+      "src": "mpicture.jpg",
       "type": "image",
-      "src": "mpicture.jpg"
+      "title": "Celebration moments 13"
     },
     {
-      "title": "Celebration moments 14",
+      "src": "npicture.JPG",
       "type": "image",
-      "src": "npicture.JPG"
+      "title": "Celebration moments 14"
     },
     {
-      "title": "Celebration moments 15",
+      "src": "opicture.jpg",
       "type": "image",
-      "src": "opicture.jpg"
+      "title": "Celebration moments 15"
     },
     {
-      "title": "Celebration moments 16",
+      "src": "ppicture.jpg",
       "type": "image",
-      "src": "ppicture.jpg"
+      "title": "Celebration moments 16"
     },
     {
-      "title": "Celebration moments 17",
+      "src": "qpictre.jpg",
       "type": "image",
-      "src": "qpictre.jpg"
+      "title": "Celebration moments 17"
     },
     {
-      "title": "Celebration moments 18",
+      "src": "rpicture.jpg",
       "type": "image",
-      "src": "rpicture.jpg"
+      "title": "Celebration moments 18"
     },
     {
-      "title": "Celebration moments 19",
+      "src": "spicture.jpg",
       "type": "image",
-      "src": "spicture.jpg"
+      "title": "Celebration moments 19"
     },
     {
-      "title": "Event highlights 01",
+      "src": "eecd99bb-74ab-4189-ad3d-4786608919c5.mp4",
       "type": "video",
-      "src": "eecd99bb-74ab-4189-ad3d-4786608919c5.mp4"
+      "title": "Event highlights 01"
     },
     {
-      "title": "Event highlights 02",
+      "src": "c176aa2e-7a92-4d61-9e6a-c24bb6517a19.mp4",
       "type": "video",
-      "src": "c176aa2e-7a92-4d61-9e6a-c24bb6517a19.mp4"
+      "title": "Event highlights 02"
     },
     {
-      "title": "Event highlights 03",
+      "src": "Party.MP4",
       "type": "video",
-      "src": "Party.MP4"
+      "title": "Event highlights 03"
     },
     {
-      "title": "Event highlights 04",
+      "src": "avideo.mp4",
       "type": "video",
-      "src": "avideo.mp4"
+      "title": "Event highlights 04"
     },
     {
-      "title": "Event highlights 05",
+      "src": "bvideo.mp4",
       "type": "video",
-      "src": "bvideo.mp4"
+      "title": "Event highlights 05"
     },
     {
-      "title": "Event highlights 06",
+      "src": "cvideo.mp4",
       "type": "video",
-      "src": "cvideo.mp4"
+      "title": "Event highlights 06"
     },
     {
-      "title": "Christmas celebration with Mc mighty",
+      "title": "Christmas celebration with MC mighty",
       "type": "image",
       "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798291574914-img-2226.jpeg"
     }
