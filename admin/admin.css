@@ -50,3 +50,5 @@ button:disabled{opacity:.58;cursor:wait}
 
 /* Clear, accessible saving feedback for admin actions */
 .button-spinner{display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:babisco-spin .7s linear infinite}@keyframes babisco-spin{to{transform:rotate(360deg)}}button[aria-busy=true]{opacity:.78;cursor:wait;pointer-events:none}
+
+.save-status{display:block;min-height:18px;margin-top:9px;color:#716b7c;font:600 11px/1.5 var(--sans)}button[aria-busy=true]{opacity:.78;cursor:wait}
