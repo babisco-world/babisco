@@ -29,6 +29,13 @@
   ],
   "projects": [
     {
+      "title": "AfterParty",
+      "type": "video",
+      "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798366242658-vid-20261214-wa0036.mp4",
+      "createdAt": "2026-12-27T10:10:54.064Z",
+      "uploadedAt": "2026-12-27T10:10:54.064Z"
+    },
+    {
       "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798294072094-img-2240.mov",
       "type": "video",
       "title": "Unforgettable moment with DJ Sab",
