@@ -58,10 +58,13 @@ async function upload(file){
    uploadDataDuringCreation:true,
    removeFingerprintOnSuccess:true,
    chunkSize:6*1024*1024,
-   metadata:{bucketName:'babisco-media',objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
+   metadata:{bucketName:'babisco-media',objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'0'},
    onError:error=>reject(error),
    onProgress:(sent,total)=>message('Uploading '+base+' · '+Math.round(sent/total*100)+'%'),
-   onSuccess:()=>resolve(publicMediaUrl(path))
+   onSuccess:()=>{
+    const url=publicMediaUrl(path);
+    (async()=>{let lastError;for(let attempt=0;attempt<5;attempt++){try{const response=await fetch(url,{method:'HEAD',cache:'no-store'});if(response.ok)return resolve(url);lastError=new Error('Uploaded file is not publicly available yet ('+response.status+').');}catch(error){lastError=error;}await new Promise(r=>setTimeout(r,700*(attempt+1)));}reject(new Error('The upload completed, but the public file could not be verified. Please retry. '+(lastError?.message||'')));})();
+   }
   });
   task.findPreviousUploads().then(previous=>{if(previous.length)task.resumeFromPreviousUpload(previous[0]);task.start();}).catch(reject);
  });
