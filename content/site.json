@@ -1,15 +1,4 @@
 {
-  "company": {
-    "name": "Babisco World",
-    "tagline": "To make your party lively is our concern",
-    "phone": "+2348052148575",
-    "email": "",
-    "address": "No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria",
-    "instagram": "https://www.instagram.com/babiscoworld/",
-    "facebook": "https://www.facebook.com/Babiscoworld",
-    "whatsapp": "+2348052148575",
-    "heroImage": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798231582751-img-2249.jpeg"
-  },
   "team": [
     {
       "name": "DJ SAB",
@@ -27,7 +16,25 @@
       "image": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798366780432-img-2226.jpeg"
     }
   ],
+  "company": {
+    "name": "Babisco World",
+    "email": "",
+    "phone": "+2348052148575",
+    "address": "No. 122 Liberty Stadium Road, Ibadan, Oyo State, Nigeria",
+    "tagline": "To make your party lively is our concern",
+    "facebook": "https://www.facebook.com/Babiscoworld",
+    "whatsapp": "+2348052148575",
+    "heroImage": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798231582751-img-2249.jpeg",
+    "instagram": "https://www.instagram.com/babiscoworld/"
+  },
   "projects": [
+    {
+      "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798366242658-vid-20261214-wa0036.mp4",
+      "type": "video",
+      "title": "Event highlights 07",
+      "createdAt": "2026-12-27T10:10:53.831Z",
+      "uploadedAt": "2026-12-27T10:10:53.831Z"
+    },
     {
       "src": "https://usclpivydhozqonwykpi.supabase.co/storage/v1/object/public/babisco-media/media/1798294072094-img-2240.mov",
       "type": "video",
